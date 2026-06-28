@@ -1,0 +1,37 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Reports{% endblock %}
+{% block page_title %}Platform Reports{% endblock %}
+
+{% block dashboard_content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="stat-card stat-card-primary"><div class="stat-info"><div class="stat-value">{{ stats.total_enrollments }}</div><div class="stat-label">Total Enrollments</div></div></div></div>
+    <div class="col-md-3"><div class="stat-card stat-card-success"><div class="stat-info"><div class="stat-value">{{ stats.total_certificates }}</div><div class="stat-label">Certificates Issued</div></div></div></div>
+    <div class="col-md-3"><div class="stat-card stat-card-info"><div class="stat-info"><div class="stat-value">{{ stats.published_courses }}</div><div class="stat-label">Published Courses</div></div></div></div>
+    <div class="col-md-3"><div class="stat-card stat-card-warning"><div class="stat-info"><div class="stat-value">{{ stats.total_students }}</div><div class="stat-label">Active Students</div></div></div></div>
+</div>
+
+<div class="card dashboard-card">
+    <div class="card-header"><h5 class="mb-0">Course Reports</h5></div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Course</th><th>Enrollments</th><th>Completion Rate</th><th>Avg Progress</th><th>Action</th></tr></thead>
+                <tbody>
+                    {% for report in reports %}
+                    <tr>
+                        <td>{{ report.course.title }}</td>
+                        <td>{{ report.enrollment_count }}</td>
+                        <td>{{ report.completion_rate }}%</td>
+                        <td>{{ report.avg_progress }}%</td>
+                        <td><a href="{{ url_for('admin.course_report', course_id=report.course.id) }}" class="btn btn-sm btn-outline-primary">Details</a></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">No data available</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

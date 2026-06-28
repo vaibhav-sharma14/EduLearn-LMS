@@ -1,0 +1,32 @@
+{% extends 'dashboard_base.html' %}
+{% from 'components/cards.html' import course_card %}
+
+{% block title %}Browse Courses{% endblock %}
+{% block page_title %}Browse Courses{% endblock %}
+
+{% block dashboard_content %}
+<form method="GET" class="row g-3 mb-4">
+    <div class="col-md-4">
+        <input type="text" name="category" class="form-control" placeholder="Category" value="{{ category }}">
+    </div>
+    <div class="col-md-4">
+        <select name="level" class="form-select">
+            <option value="">All Levels</option>
+            {% for lvl in ['beginner', 'intermediate', 'advanced'] %}
+            <option value="{{ lvl }}" {{ 'selected' if level == lvl }}>{{ lvl | capitalize }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-primary">Filter</button>
+    </div>
+</form>
+
+<div class="row g-4">
+    {% for course in courses %}
+    {{ course_card(course, show_enroll=true, enrolled=(course.id in enrolled_ids)) }}
+    {% else %}
+    <div class="col-12 text-center text-muted py-5">No courses available.</div>
+    {% endfor %}
+</div>
+{% endblock %}

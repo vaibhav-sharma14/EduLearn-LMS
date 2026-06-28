@@ -1,0 +1,47 @@
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <a href="{{ url_for('main.dashboard') }}" class="sidebar-brand">
+            <i class="bi bi-mortarboard-fill"></i>
+            <span>EduLearn</span>
+        </a>
+        <button class="btn btn-link sidebar-toggle d-lg-none" id="sidebarClose">
+            <i class="bi bi-x-lg"></i>
+        </button>
+    </div>
+
+    <a href="{{ url_for('student.profile') }}" class="text-decoration-none text-white">
+        <div class="sidebar-user">
+            <div class="sidebar-avatar">
+    {% if current_user.avatar %}
+        <img src="{{ url_for('student.serve_upload', filename=current_user.avatar) }}"
+             alt="Profile"
+             style="width:60px;height:60px;border-radius:50%;object-fit:cover;">
+    {% else %}
+        <i class="bi bi-person-circle"></i>
+    {% endif %}
+</div>
+            <div>
+                <div class="sidebar-user-name">{{ current_user.full_name }}</div>
+                <span class="badge bg-{{ current_user.role | role_badge }}">
+                    {{ current_user.role | capitalize }}
+                </span>
+            </div>
+        </div>
+    </a>
+
+    <nav class="sidebar-nav">
+        {% if current_user.is_admin() %}
+            {% include 'components/sidebar_admin.html' %}
+        {% elif current_user.is_instructor() %}
+            {% include 'components/sidebar_instructor.html' %}
+        {% else %}
+            {% include 'components/sidebar_student.html' %}
+        {% endif %}
+    </nav>
+
+    <div class="sidebar-footer">
+        <a href="{{ url_for('auth.logout') }}" class="sidebar-link text-danger">
+            <i class="bi bi-box-arrow-left"></i> Logout
+        </a>
+    </div>
+</aside>

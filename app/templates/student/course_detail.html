@@ -1,0 +1,44 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}{{ course.title }}{% endblock %}
+{% block page_title %}{{ course.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="row">
+    <div class="col-lg-8">
+        <div class="card dashboard-card mb-4">
+            <div class="card-body">
+                <div class="d-flex gap-2 mb-3">
+                    <span class="badge bg-info">{{ course.category or 'General' }}</span>
+                    <span class="badge bg-secondary">{{ course.level | capitalize }}</span>
+                </div>
+                <p>{{ course.description or 'No description available.' }}</p>
+                <p class="text-muted"><i class="bi bi-person"></i> Instructor: {{ course.instructor.full_name }}</p>
+                <p class="text-muted"><i class="bi bi-journal"></i> {{ course.lesson_count }} lessons | <i class="bi bi-people"></i> {{ course.enrollment_count }} students</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card dashboard-card">
+            <div class="card-body text-center">
+                {% if enrollment %}
+                <div class="mb-3">
+                    <div class="progress mb-2" style="height: 10px;">
+                        <div class="progress-bar bg-success" style="width: {{ enrollment.progress_percent }}%"></div>
+                    </div>
+                    <small>{{ enrollment.progress_percent }}% complete</small>
+                </div>
+                <a href="{{ url_for('student.learn', course_id=course.id) }}" class="btn btn-success w-100 mb-2">Continue Learning</a>
+                <a href="{{ url_for('student.assignments', course_id=course.id) }}" class="btn btn-outline-primary w-100 mb-2">Assignments</a>
+                <a href="{{ url_for('student.quizzes', course_id=course.id) }}" class="btn btn-outline-info w-100">Quizzes</a>
+                {% else %}
+                <form method="POST" action="{{ url_for('student.enroll', course_id=course.id) }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="btn btn-primary w-100 btn-lg">Enroll Now</button>
+                </form>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,9 @@
+<a href="{{ url_for('instructor.dashboard') }}" class="sidebar-link {% if request.endpoint == 'instructor.dashboard' %}active{% endif %}">
+    <i class="bi bi-speedometer2"></i> Dashboard
+</a>
+<a href="{{ url_for('instructor.courses') }}" class="sidebar-link {% if 'instructor.courses' in request.endpoint or 'instructor.create_course' in request.endpoint or 'instructor.edit_course' in request.endpoint %}active{% endif %}">
+    <i class="bi bi-book"></i> My Courses
+</a>
+<a href="{{ url_for('instructor.create_course') }}" class="sidebar-link {% if request.endpoint == 'instructor.create_course' %}active{% endif %}">
+    <i class="bi bi-plus-circle"></i> Create Course
+</a>

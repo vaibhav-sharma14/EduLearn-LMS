@@ -1,0 +1,48 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Learn — {{ course.title }}{% endblock %}
+{% block page_title %}{{ course.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="mb-3">
+    <div class="progress" style="height: 12px;">
+        <div class="progress-bar bg-success" style="width: {{ enrollment.progress_percent }}%"></div>
+    </div>
+    <small class="text-muted">{{ enrollment.progress_percent }}% complete</small>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="card dashboard-card">
+            <div class="card-header"><h5 class="mb-0">Course Content</h5></div>
+            <div class="list-group list-group-flush">
+                {% for lesson in lessons %}
+                <a href="{{ url_for('student.view_lesson', course_id=course.id, lesson_id=lesson.id) }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                    <div>
+                        {% if lesson.id in completed_ids %}
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        {% else %}
+                        <i class="bi bi-circle me-2 text-muted"></i>
+                        {% endif %}
+                        {{ lesson.order }}. {{ lesson.title }}
+                        <span class="badge bg-secondary ms-2">{{ lesson.content_type }}</span>
+                    </div>
+                    <i class="bi bi-chevron-right"></i>
+                </a>
+                {% else %}
+                <div class="list-group-item text-muted text-center">No lessons available yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <h6>Quick Links</h6>
+                <a href="{{ url_for('student.assignments', course_id=course.id) }}" class="btn btn-outline-primary w-100 mb-2">Assignments</a>
+                <a href="{{ url_for('student.quizzes', course_id=course.id) }}" class="btn btn-outline-info w-100">Quizzes</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

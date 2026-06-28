@@ -1,0 +1,47 @@
+{% macro stat_card(icon, label, value, color='primary') %}
+<div class="col-sm-6 col-xl-3">
+    <div class="stat-card stat-card-{{ color }}">
+        <div class="stat-icon"><i class="bi bi-{{ icon }}"></i></div>
+        <div class="stat-info">
+            <div class="stat-value">{{ value }}</div>
+            <div class="stat-label">{{ label }}</div>
+        </div>
+    </div>
+</div>
+{% endmacro %}
+
+{% macro course_card(course, show_enroll=false, enrolled=false) %}
+<div class="col-md-6 col-lg-4">
+    <div class="card course-card h-100">
+        <div class="course-card-img">
+            {% if course.thumbnail %}
+            <img src="{{ url_for('student.serve_upload', filename='course_thumbnails/' + course.thumbnail) }}" alt="{{ course.title }}">
+            {% else %}
+            <div class="course-placeholder"><i class="bi bi-book"></i></div>
+            {% endif %}
+            <span class="badge level-badge bg-{{ 'success' if course.level == 'beginner' else ('warning' if course.level == 'intermediate' else 'danger') }}">
+                {{ course.level | capitalize }}
+            </span>
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">{{ course.title }}</h5>
+            <p class="card-text text-muted small">{{ course.description[:100] }}{% if course.description|length > 100 %}...{% endif %}</p>
+            <div class="d-flex justify-content-between align-items-center mt-auto">
+                <small class="text-muted"><i class="bi bi-person"></i> {{ course.instructor.full_name }}</small>
+                <small class="text-muted"><i class="bi bi-journal"></i> {{ course.lesson_count }} lessons</small>
+            </div>
+        </div>
+        <div class="card-footer bg-transparent border-0 pb-3">
+            {% if show_enroll %}
+                {% if enrolled %}
+                <a href="{{ url_for('student.learn', course_id=course.id) }}" class="btn btn-success btn-sm w-100">Continue Learning</a>
+                {% else %}
+                <a href="{{ url_for('student.course_detail', course_id=course.id) }}" class="btn btn-primary btn-sm w-100">View Course</a>
+                {% endif %}
+            {% else %}
+            <a href="{{ url_for('student.course_detail', course_id=course.id) }}" class="btn btn-outline-primary btn-sm w-100">Learn More</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endmacro %}

@@ -1,0 +1,33 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Students{% endblock %}
+{% block page_title %}Students — {{ course.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="card dashboard-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Student</th><th>Enrolled</th><th>Progress</th><th>Status</th></tr></thead>
+                <tbody>
+                    {% for enrollment in enrollments %}
+                    <tr>
+                        <td>{{ enrollment.student.full_name }}</td>
+                        <td>{{ enrollment.enrolled_at.strftime('%b %d, %Y') }}</td>
+                        <td>
+                            <div class="progress" style="height: 8px;">
+                                <div class="progress-bar" style="width: {{ enrollment.progress_percent }}%"></div>
+                            </div>
+                            <small>{{ enrollment.progress_percent }}%</small>
+                        </td>
+                        <td><span class="badge bg-{{ 'success' if enrollment.status == 'completed' else 'primary' }}">{{ enrollment.status }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No students enrolled</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

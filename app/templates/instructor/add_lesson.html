@@ -1,0 +1,50 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Add Lesson{% endblock %}
+{% block page_title %}Add Lesson — {{ course.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card dashboard-card">
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label class="form-label">Lesson Title *</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control" rows="3"></textarea>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Content Type</label>
+                            <select name="content_type" class="form-select" id="contentType">
+                                <option value="video">Video</option>
+                                <option value="pdf">PDF</option>
+                                <option value="text">Text</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Duration (min)</label>
+                            <input type="number" name="duration_minutes" class="form-control" value="10" min="0">
+                        </div>
+                        <div class="col-md-4 mb-3">
+                            <label class="form-label">Order</label>
+                            <input type="number" name="order" class="form-control" value="{{ next_order }}" min="1">
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Upload File (Video or PDF)</label>
+                        <input type="file" name="content_file" class="form-control">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Add Lesson</button>
+                    <a href="{{ url_for('instructor.edit_course', course_id=course.id) }}" class="btn btn-outline-secondary">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

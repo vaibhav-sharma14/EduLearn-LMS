@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% from 'components/cards.html' import course_card %}
+
+{% block title %}EduLearn LMS - Learn Anywhere, Anytime{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center min-vh-75">
+            <div class="col-lg-6">
+                <h1 class="hero-title">
+    Learn Without Limits 🚀
+</h1>
+                <p class="hero-subtitle">Access world-class courses, track your progress, earn certificates, and grow your skills with EduLearn LMS.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ url_for('auth.register') }}" class="btn btn-light btn-lg px-4">Get Started</a>
+                    <a href="{{ url_for('auth.login') }}" class="btn btn-outline-light btn-lg px-4">Sign In</a>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center d-none d-lg-block">
+
+    <div class="hero-animation">
+
+        <img src="{{ url_for('static', filename='images/student.png') }}"
+                alt="Student"
+                class="student-img">
+
+        <div class="floating-book">📚</div>
+
+        <div class="floating-cap">🎓</div>
+
+        <div class="floating-star">⭐</div>
+
+    </div>
+
+</div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h2 class="section-title">Why Choose EduLearn?</h2>
+            <p class="text-muted">Everything you need for effective online learning</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <i class="bi bi-play-circle feature-icon text-primary"></i>
+                    <h5>Video Lessons</h5>
+                    <p class="text-muted small">High-quality video content from expert instructors</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <i class="bi bi-clipboard-check feature-icon text-success"></i>
+                    <h5>Quizzes & Assignments</h5>
+                    <p class="text-muted small">Test your knowledge with interactive assessments</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="feature-card text-center p-4">
+                    <i class="bi bi-award feature-icon text-warning"></i>
+                    <h5>Certificates</h5>
+                    <p class="text-muted small">Earn certificates upon course completion</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% if courses %}
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="section-title mb-0">Featured Courses</h2>
+            {% if current_user.is_authenticated and current_user.is_student() %}
+            <a href="{{ url_for('student.browse_courses') }}" class="btn btn-outline-primary">View All</a>
+            {% endif %}
+        </div>
+        <div class="row g-4">
+            {% for course in courses %}
+            {{ course_card(course) }}
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+{% endblock %}

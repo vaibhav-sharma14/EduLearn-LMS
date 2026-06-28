@@ -1,0 +1,66 @@
+{% extends 'dashboard_base.html' %}
+{% from 'components/cards.html' import stat_card %}
+
+{% block title %}Admin Dashboard{% endblock %}
+{% block page_title %}Admin Dashboard{% endblock %}
+
+{% block dashboard_content %}
+<div class="row g-4 mb-4">
+    {{ stat_card('people', 'Total Users', stats.total_users, 'primary') }}
+    {{ stat_card('person-check', 'Students', stats.total_students, 'success') }}
+    {{ stat_card('person-badge', 'Instructors', stats.total_instructors, 'info') }}
+    {{ stat_card('book', 'Courses', stats.total_courses, 'warning') }}
+</div>
+
+<div class="row g-4 mb-4">
+    {{ stat_card('check-circle', 'Published', stats.published_courses, 'success') }}
+    {{ stat_card('person-plus', 'Enrollments', stats.total_enrollments, 'primary') }}
+    {{ stat_card('award', 'Certificates', stats.total_certificates, 'warning') }}
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="card dashboard-card">
+            <div class="card-header"><h5 class="mb-0">Recent Users</h5></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead><tr><th>Name</th><th>Role</th><th>Joined</th></tr></thead>
+                        <tbody>
+                            {% for user in stats.recent_users %}
+                            <tr>
+                                <td>{{ user.full_name }}</td>
+                                <td><span class="badge bg-{{ user.role | role_badge }}">{{ user.role }}</span></td>
+                                <td>{{ user.created_at.strftime('%b %d, %Y') }}</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card dashboard-card">
+            <div class="card-header"><h5 class="mb-0">Top Courses</h5></div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead><tr><th>Course</th><th>Enrollments</th></tr></thead>
+                        <tbody>
+                            {% for course, count in stats.top_courses %}
+                            <tr>
+                                <td>{{ course.title }}</td>
+                                <td><span class="badge bg-primary">{{ count }}</span></td>
+                            </tr>
+                            {% else %}
+                            <tr><td colspan="2" class="text-muted text-center">No courses yet</td></tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

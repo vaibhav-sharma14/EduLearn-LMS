@@ -1,0 +1,32 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Course Report{% endblock %}
+{% block page_title %}{{ report.course.title }} — Report{% endblock %}
+
+{% block dashboard_content %}
+<div class="row g-4 mb-4">
+    <div class="col-md-3"><div class="stat-card stat-card-primary"><div class="stat-info"><div class="stat-value">{{ report.enrollment_count }}</div><div class="stat-label">Enrollments</div></div></div></div>
+    <div class="col-md-3"><div class="stat-card stat-card-success"><div class="stat-info"><div class="stat-value">{{ report.completion_rate }}%</div><div class="stat-label">Completion Rate</div></div></div></div>
+    <div class="col-md-3"><div class="stat-card stat-card-info"><div class="stat-info"><div class="stat-value">{{ report.avg_progress }}%</div><div class="stat-label">Avg Progress</div></div></div></div>
+    <div class="col-md-3"><div class="stat-card stat-card-warning"><div class="stat-info"><div class="stat-value">{{ report.submissions_count }}</div><div class="stat-label">Submissions</div></div></div></div>
+</div>
+
+<div class="card dashboard-card">
+    <div class="card-header"><h5 class="mb-0">Enrolled Students</h5></div>
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Student</th><th>Email</th></tr></thead>
+                <tbody>
+                    {% for student in report.students %}
+                    <tr><td>{{ student.full_name }}</td><td>{{ student.email }}</td></tr>
+                    {% else %}
+                    <tr><td colspan="2" class="text-center text-muted">No students enrolled</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+<a href="{{ url_for('admin.reports') }}" class="btn btn-outline-secondary mt-3">Back to Reports</a>
+{% endblock %}

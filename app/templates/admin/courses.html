@@ -1,0 +1,47 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Manage Courses{% endblock %}
+{% block page_title %}Manage Courses{% endblock %}
+
+{% block dashboard_content %}
+<div class="card dashboard-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Title</th><th>Instructor</th><th>Category</th><th>Lessons</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for course in courses %}
+                    <tr>
+                        <td>{{ course.title }}</td>
+                        <td>{{ course.instructor.full_name }}</td>
+                        <td>{{ course.category or '—' }}</td>
+                        <td>{{ course.lesson_count }}</td>
+                        <td>
+                            {% if course.is_published %}
+                            <span class="badge bg-success">Published</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Draft</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin.toggle_course', course_id=course.id) }}" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-outline-primary">{{ 'Unpublish' if course.is_published else 'Publish' }}</button>
+                            </form>
+                            <form method="POST" action="{{ url_for('admin.delete_course', course_id=course.id) }}" class="d-inline" onsubmit="return confirm('Delete this course?')">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">No courses found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

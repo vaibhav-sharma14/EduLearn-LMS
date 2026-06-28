@@ -1,0 +1,15 @@
+<a href="{{ url_for('student.dashboard') }}" class="sidebar-link {% if request.endpoint == 'student.dashboard' %}active{% endif %}">
+    <i class="bi bi-speedometer2"></i> Dashboard
+</a>
+<a href="{{ url_for('student.browse_courses') }}" class="sidebar-link {% if request.endpoint == 'student.browse_courses' %}active{% endif %}">
+    <i class="bi bi-search"></i> Browse Courses
+</a>
+<a href="{{ url_for('student.my_courses') }}" class="sidebar-link {% if request.endpoint == 'student.my_courses' %}active{% endif %}">
+    <i class="bi bi-collection"></i> My Courses
+</a>
+<a href="{{ url_for('student.progress') }}" class="sidebar-link {% if request.endpoint == 'student.progress' %}active{% endif %}">
+    <i class="bi bi-graph-up"></i> Progress
+</a>
+<a href="{{ url_for('student.certificates') }}" class="sidebar-link {% if request.endpoint == 'student.certificates' %}active{% endif %}">
+    <i class="bi bi-award"></i> Certificates
+</a>

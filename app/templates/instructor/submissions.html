@@ -1,0 +1,54 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Submissions{% endblock %}
+{% block page_title %}Submissions — {{ assignment.title }}{% endblock %}
+
+{% block dashboard_content %}
+<div class="card dashboard-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Student</th><th>Submitted</th><th>Score</th><th>Actions</th></tr></thead>
+                <tbody>
+                    {% for sub in submissions %}
+                    <tr>
+                        <td>{{ sub.student.full_name }}</td>
+                        <td>{{ sub.submitted_at.strftime('%b %d, %Y %H:%M') }}</td>
+                        <td>{{ sub.score if sub.score is not none else '—' }} / {{ assignment.max_score }}</td>
+                        <td>
+                            <button class="btn btn-sm btn-primary" data-bs-toggle="modal" data-bs-target="#gradeModal{{ sub.id }}">Grade</button>
+                        </td>
+                    </tr>
+                    <div class="modal fade" id="gradeModal{{ sub.id }}" tabindex="-1">
+                        <div class="modal-dialog">
+                            <div class="modal-content">
+                                <form method="POST" action="{{ url_for('instructor.grade_submission', submission_id=sub.id) }}">
+                                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                    <div class="modal-header"><h5 class="modal-title">Grade Submission</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+                                    <div class="modal-body">
+                                        <p><strong>Content:</strong> {{ sub.content or 'No text submission' }}</p>
+                                        <div class="mb-3">
+                                            <label class="form-label">Score (max {{ assignment.max_score }})</label>
+                                            <input type="number" name="score" class="form-control" max="{{ assignment.max_score }}" min="0" step="0.5" value="{{ sub.score or '' }}">
+                                        </div>
+                                        <div class="mb-3">
+                                            <label class="form-label">Feedback</label>
+                                            <textarea name="feedback" class="form-control" rows="3">{{ sub.feedback or '' }}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-primary">Save Grade</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">No submissions yet</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

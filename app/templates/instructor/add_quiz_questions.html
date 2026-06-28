@@ -1,0 +1,64 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Quiz Questions{% endblock %}
+{% block page_title %}{{ quiz.title }} — Questions{% endblock %}
+
+{% block dashboard_content %}
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card dashboard-card">
+            <div class="card-header"><h5 class="mb-0">Add Question</h5></div>
+            <div class="card-body">
+                <form method="POST">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <div class="mb-3">
+                        <label class="form-label">Question *</label>
+                        <textarea name="question_text" class="form-control" rows="2" required></textarea>
+                    </div>
+                    <div class="mb-2"><input type="text" name="option_a" class="form-control" placeholder="Option A" required></div>
+                    <div class="mb-2"><input type="text" name="option_b" class="form-control" placeholder="Option B" required></div>
+                    <div class="mb-2"><input type="text" name="option_c" class="form-control" placeholder="Option C (optional)"></div>
+                    <div class="mb-3"><input type="text" name="option_d" class="form-control" placeholder="Option D (optional)"></div>
+                    <div class="row">
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Correct Answer</label>
+                            <select name="correct_option" class="form-select">
+                                <option value="a">A</option><option value="b">B</option>
+                                <option value="c">C</option><option value="d">D</option>
+                            </select>
+                        </div>
+                        <div class="col-6 mb-3">
+                            <label class="form-label">Points</label>
+                            <input type="number" name="points" class="form-control" value="1" min="1">
+                        </div>
+                    </div>
+                    <button type="submit" name="add" class="btn btn-primary">Add Question</button>
+                    {% if questions %}
+                    <button type="submit" name="publish" class="btn btn-success">Publish Quiz</button>
+                    {% endif %}
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-7">
+        <div class="card dashboard-card">
+            <div class="card-header"><h5 class="mb-0">Questions ({{ questions|length }})</h5></div>
+            <div class="card-body">
+                {% for q in questions %}
+                <div class="mb-3 p-3 border rounded">
+                    <strong>Q{{ loop.index }}.</strong> {{ q.question_text }}
+                    <div class="small text-muted mt-1">
+                        A) {{ q.option_a }} | B) {{ q.option_b }}
+                        {% if q.option_c %}| C) {{ q.option_c }}{% endif %}
+                        {% if q.option_d %}| D) {{ q.option_d }}{% endif %}
+                    </div>
+                    <span class="badge bg-success mt-1">Answer: {{ q.correct_option | upper }}</span>
+                </div>
+                {% else %}
+                <p class="text-muted">No questions added yet.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Manage Users{% endblock %}
+{% block page_title %}Manage Users{% endblock %}
+
+{% block dashboard_content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div class="btn-group">
+        <a href="{{ url_for('admin.users') }}" class="btn btn-sm {{ 'btn-primary' if not role_filter else 'btn-outline-primary' }}">All</a>
+        <a href="{{ url_for('admin.users', role='admin') }}" class="btn btn-sm {{ 'btn-primary' if role_filter == 'admin' else 'btn-outline-primary' }}">Admin</a>
+        <a href="{{ url_for('admin.users', role='instructor') }}" class="btn btn-sm {{ 'btn-primary' if role_filter == 'instructor' else 'btn-outline-primary' }}">Instructor</a>
+        <a href="{{ url_for('admin.users', role='student') }}" class="btn btn-sm {{ 'btn-primary' if role_filter == 'student' else 'btn-outline-primary' }}">Student</a>
+    </div>
+    <a href="{{ url_for('admin.create_user') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus"></i> Add User</a>
+</div>
+
+<div class="card dashboard-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr><th>Username</th><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Actions</th></tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                    <tr>
+                        <td>{{ user.username }}</td>
+                        <td>{{ user.full_name }}</td>
+                        <td>{{ user.email }}</td>
+                        <td><span class="badge bg-{{ user.role | role_badge }}">{{ user.role }}</span></td>
+                        <td>
+                            {% if user.is_active %}
+                            <span class="badge bg-success">Active</span>
+                            {% else %}
+                            <span class="badge bg-secondary">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td>
+                            <form method="POST" action="{{ url_for('admin.toggle_user', user_id=user.id) }}" class="d-inline">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-warning">{{ 'Deactivate' if user.is_active else 'Activate' }}</button>
+                            </form>
+                            {% if user.id != current_user.id %}
+                            <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}" class="d-inline" onsubmit="return confirm('Delete this user?')">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Delete</button>
+                            </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">No users found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}{{ lesson.title }}{% endblock %}
+{% block page_title %}{{ lesson.title }}{% endblock %}
+
+{% block dashboard_content %}
+
+<div class="row g-4">
+
+    <div class="col-lg-8">
+
+        <div class="card dashboard-card">
+
+            <div class="card-body">
+
+                {% if lesson.content_type == "video" and lesson.content_url %}
+
+                <div class="ratio ratio-16x9">
+
+                    <iframe
+                        src="{{ lesson.content_url | replace('youtu.be/','www.youtube.com/embed/') | replace('watch?v=','embed/') }}"
+                        allowfullscreen>
+                    </iframe>
+
+                </div>
+
+                {% elif lesson.content_type == "pdf" and lesson.content_url %}
+
+                <div class="text-center">
+
+                    <a href="{{ lesson.content_url }}"
+                       target="_blank"
+                       class="btn btn-danger">
+
+                        Open PDF
+
+                    </a>
+
+                </div>
+
+                {% else %}
+
+                <div class="alert alert-warning">
+
+                    No lesson content available.
+
+                </div>
+
+                {% endif %}
+
+                <hr>
+
+                <h4>{{ lesson.title }}</h4>
+
+                <p class="text-muted">
+
+                    {{ lesson.description }}
+
+                </p>
+
+                {% if lesson.id not in completed_ids %}
+
+                <form method="POST"
+                      action="{{ url_for('student.complete_lesson',
+                      course_id=course.id,
+                      lesson_id=lesson.id) }}">
+
+                    <input
+                        type="hidden"
+                        name="csrf_token"
+                        value="{{ csrf_token() }}"
+                    >
+
+                    <button
+                        class="btn btn-success">
+
+                        ✅ Mark as Complete
+
+                    </button>
+
+                </form>
+
+                {% else %}
+
+                <div class="alert alert-success mt-3">
+
+                    Lesson Completed ✔
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-4">
+
+        <div class="card dashboard-card">
+
+            <div class="card-header">
+
+                <h5>Lessons</h5>
+
+            </div>
+
+            <div class="list-group list-group-flush">
+
+                {% for l in lessons %}
+
+                <a
+                    href="{{ url_for('student.view_lesson',
+                    course_id=course.id,
+                    lesson_id=l.id) }}"
+
+                    class="list-group-item list-group-item-action
+                    {% if l.id==lesson.id %}active{% endif %}">
+
+                    {% if l.id in completed_ids %}
+
+                    ✅
+
+                    {% endif %}
+
+                    {{ l.order }}.
+                    {{ l.title }}
+
+                </a>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

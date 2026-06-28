@@ -1,0 +1,29 @@
+{% extends 'dashboard_base.html' %}
+
+{% block title %}Instructors{% endblock %}
+{% block page_title %}Manage Instructors{% endblock %}
+
+{% block dashboard_content %}
+<div class="card dashboard-card">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0">
+                <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>Courses</th><th>Joined</th></tr></thead>
+                <tbody>
+                    {% for instructor in instructors %}
+                    <tr>
+                        <td>{{ instructor.full_name }}</td>
+                        <td>{{ instructor.username }}</td>
+                        <td>{{ instructor.email }}</td>
+                        <td>{{ instructor.courses_taught.count() }}</td>
+                        <td>{{ instructor.created_at.strftime('%b %d, %Y') }}</td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="5" class="text-center text-muted py-4">No instructors found</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
